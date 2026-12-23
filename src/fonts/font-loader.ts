@@ -76,9 +76,13 @@ export async function loadFont(font: HandwritingFontRecord): Promise<FontLoadRes
 
   const loadPromise = (async (): Promise<FontLoadResult> => {
     try {
+      const baseUrl = import.meta.env?.BASE_URL ?? '/';
+      const resolvedUrl = font.assetPath.startsWith('/')
+        ? `${baseUrl.replace(/\/$/, '')}${font.assetPath}`
+        : `${baseUrl}${font.assetPath}`;
       const fontFace = new FontFace(
         font.fontFamily,
-        `url("${font.assetPath}") format("woff2")`,
+        `url("${resolvedUrl}") format("woff2")`,
         { style: 'normal', weight: '400', display: 'swap' },
       );
 
