@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Luminous Horizon Design Tokens (canonical from DESIGN.md) */
+  --color-horizon-surface: #fff9ee;
+  --color-horizon-surface-dim: #dfd9cf;
+  --color-horizon-surface-lowest: #ffffff;
+  --color-horizon-surface-low: #f9f3e8;
+  --color-horizon-surface-container: #f3ede2;
+  --color-horizon-surface-high: #ede8dd;
+  --color-horizon-surface-highest: #e8e2d7;
+
+  --color-horizon-on-surface: #1d1c15;
+  --color-horizon-on-surface-variant: #56423c;
+  --color-horizon-outline: #89726b;
+  --color-horizon-outline-variant: #ddc0b8;
+
+  --color-horizon-primary: #9f4122;
+  --color-horizon-primary-container: #ff8a65;
+  --color-horizon-on-primary-container: #752305;
+  --color-horizon-primary-fixed: #ffdbd0;
+
+  --color-horizon-secondary: #556500;
+  --color-horizon-secondary-container: #d6ed7a;
+  --color-horizon-on-secondary-container: #5a6c00;
+
+  --color-horizon-tertiary: #326578;
+  --color-horizon-tertiary-container: #80b1c7;
+  --color-horizon-on-tertiary-container: #074457;
+  --color-horizon-tertiary-fixed: #bbe9ff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #fff9ee;
+    color: #1d1c15;
+  }
+
+  html.dark body {
+    background-color: #171510;
+    color: #f6f0e5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Luminous Horizon atmospheric gradients */
+.horizon-hero-gradient {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(128, 177, 199, 0.28) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 80% 25%,
+      rgba(255, 138, 101, 0.24) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 65%,
+      rgba(214, 237, 122, 0.22) 0%,
+      transparent 55%
+    );
+}
+
+.horizon-cta-gradient {
+  background: linear-gradient(135deg, #9f4122 0%, #ff8a65 48%, #326578 100%);
+}
+
+.horizon-dot-grid {
+  background-image: radial-gradient(rgba(137, 114, 107, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom subtle scrollbars for workspace panels */
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(137, 114, 107, 0.35);
+  border-radius: 9999px;
+}
+
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(137, 114, 107, 0.6);
+}
+
+/* TipTap / ProseMirror Editor Styles */
+.scriptify-editor .ProseMirror {
+  min-height: 260px;
+  outline: none;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+@media (min-width: 1024px) {
+  .scriptify-editor .ProseMirror {
+    min-height: 400px;
+  }
+}
+
+.scriptify-editor .ProseMirror p {
+  margin-bottom: 0.65em;
+}
+
+.scriptify-editor .ProseMirror h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 0.5em;
+  margin-bottom: 0.4em;
+}
+
+.scriptify-editor .ProseMirror h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 0.5em;
+  margin-bottom: 0.35em;
+}
+
+.scriptify-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.65em;
+}
+
+.scriptify-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.65em;
+}
+
+.scriptify-editor .ProseMirror li p {
+  margin-bottom: 0.2em;
+}
